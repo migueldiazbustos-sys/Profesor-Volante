@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profesor Volante · 0.3</title>
+<style>
+:root{--bg:#f5f0e5;--paper:#fffdf6;--ink:#19382c;--green:#20563e;--deep:#153d2e;--sage:#e0e5d0;--line:#d3d5c3;--muted:#536659;--gold:#9b7539;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ad823d;outline-offset:2px}.bar{background:var(--deep);color:#fffdf4;display:flex;align-items:center;gap:18px;padding:12px 4%;flex-wrap:wrap}.brand{font:700 24px var(--serif);display:flex;align-items:center;gap:9px;white-space:nowrap}.brand svg{width:30px;height:30px}.bar nav{display:flex;gap:4px;flex-wrap:wrap}.bar button{border:0;background:transparent;color:inherit;padding:8px 12px;border-radius:6px}.bar button.active,.bar button:hover{background:#38634b}.bar select{margin-left:auto;width:auto;background:#28543f;color:white;border-color:#65816c;min-height:36px}.shell{max-width:1550px;margin:auto;padding:28px 4% 50px}.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--green)}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;line-height:1.12}h1{font-size:clamp(36px,4.7vw,62px);margin:5px 0 8px}h2{font-size:28px}h3{font-size:16px;line-height:1.35}.muted,.small{color:var(--muted)}.small{font-size:12px}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}.pill,.tag{border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:12px;color:var(--muted);background:var(--paper)}.tag{border:0;border-radius:5px;background:#e8ebdc;color:#38533f;padding:3px 8px}.selectors{display:grid;grid-template-columns:1.1fr 1.3fr 1.5fr 1fr;gap:12px;background:var(--sage);border:1px solid #c6ceb5;border-radius:12px;padding:17px;margin-bottom:20px}label{display:block;font-size:12px;font-weight:700;color:#425b49;margin-bottom:5px}input,select,textarea{width:100%;min-height:41px;border:1px solid #bcc6af;border-radius:7px;padding:9px 11px;background:var(--paper);color:var(--ink)}textarea{resize:vertical}.workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,.85fr);gap:19px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}.head,.side{padding:19px 20px}.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.filters input{flex:1;min-width:120px}.filters select{width:auto;max-width:180px}.chips,.tags,.buttons{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.chips,.tags{margin-top:10px}.btn,.chip,.primary{border:1px solid #b7c4a9;background:transparent;padding:8px 12px;border-radius:7px;font-weight:600;font-size:13px;white-space:nowrap}.chip{border-radius:20px;padding:5px 11px}.primary,.chip.active{background:var(--green);border-color:var(--green);color:white}.primary:hover,.chip.active:hover{background:#173d2c}.btn:hover,.chip:hover{background:var(--sage)}.resource{display:grid;grid-template-columns:37px minmax(0,1fr) auto;gap:12px;border-top:1px solid var(--line);padding:16px 20px;align-items:start}.num{font:600 15px var(--serif);background:var(--sage);border-radius:6px;padding:8px 2px;text-align:center}.resource p{font-size:13px;margin-top:4px;color:var(--muted)}.resource .buttons{flex-direction:column;align-items:stretch}.selected{background:var(--sage);border-color:var(--green)}.block{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:7px}.kv span{color:var(--muted)}.support{padding:10px 0;border-bottom:1px solid var(--line)}.support p{font-size:13px;color:var(--muted)}.wide{width:100%;margin-top:14px}.empty{padding:22px;color:var(--muted);border-top:1px solid var(--line)}.hidden{display:none!important}.adminnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.row{padding:14px 20px;border-top:1px solid var(--line)}.row p{font-size:13px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{padding:16px;border:1px solid var(--line);background:var(--paper);border-radius:10px}.stat b{display:block;font:600 30px var(--serif)}dialog{width:min(650px,94vw);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--paper);color:var(--ink);box-shadow:0 15px 60px #17291c44}dialog::backdrop{background:#10261c66}dialog h2{margin:6px 0 12px}form{display:grid;gap:12px}.close{float:right}.pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.check{display:flex;align-items:start;gap:9px;font-size:14px;font-weight:500}.check input{width:17px;min-height:17px;margin:3px 0}.scroll{max-height:330px;overflow:auto}.toast{position:fixed;right:18px;bottom:18px;background:var(--deep);color:white;padding:12px 16px;border-radius:8px;z-index:10}.foot{margin-top:20px;font-size:12px;color:var(--muted)}a{color:var(--green)}.pager{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.warn{background:#f1e7ca;border:1px solid #d8cba5;border-radius:8px;padding:11px 13px;color:#514523;font-size:13px;margin-bottom:14px}.adminlist{max-height:65vh;overflow:auto}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.selectors,.stats{grid-template-columns:1fr 1fr}.bar select{margin-left:0}.shell{padding:20px 4%}}@media(max-width:480px){.selectors{grid-template-columns:1fr}.resource{grid-template-columns:30px 1fr;padding:13px}.resource .buttons{grid-column:2;flex-direction:row}.bar{gap:8px}.bar button{padding:7px 9px}.head,.side,.row{padding:14px}.filters select{max-width:100%}}
+</style></head><body>
+<header class="bar"><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16 8C11 4 5 5 2 6v19c5-2 10-1 14 3 4-4 9-5 14-3V6c-5-1-10 0-14 2Z"/><path d="M16 8v20"/></svg>Profesor Volante</div>
+<nav id="nav"><button data-page="teacher" class="active">Mesa de trabajo</button><button data-page="library">Biblioteca</button><button data-page="logs">Mi bitácora</button><button data-page="admin">Administración</button></nav>
+<span id="account" class="pill" style="color:#e4eadb;background:transparent;border-color:#65816c"></span><button id="logout">Salir</button></header>
+<main class="shell"><p id="saveStatus" class="warn hidden" role="alert"></p>
+<section id="teacher">
+<div class="intro"><div><div class="eyebrow">Espacio docente · Reemplazo</div><h1>Mesa de trabajo</h1><p class="muted">Selecciona la clase y consulta sus recursos y apoyos.</p></div><span class="pill" id="schoolLabel"></span></div>
+<div class="selectors"><div><label for="course">Curso</label><select id="course"></select></div><div><label for="subject">Asignatura</label><select id="subject"></select></div><div><label for="unit">Unidad / eje</label><select id="unit"></select></div><div><label for="oa">Objetivo de aprendizaje</label><select id="oa"></select></div></div>
+<div class="workspace"><section class="panel"><div class="head"><div class="line"><h2>Materiales del OA</h2><span id="count" class="pill"></span></div><p id="oaText" class="small"></p>
+<div class="filters"><input id="search" type="search" placeholder="Buscar material…" aria-label="Buscar material"><select id="type" aria-label="Tipo de recurso"></select><select id="availability" aria-label="Disponibilidad"><option value="">Disponibilidad</option><option value="link">Con enlace</option><option value="adapt">Con adaptación</option><option value="physical">Con ubicación</option></select></div></div><div id="resources"></div><div id="pages" class="pager hidden"></div></section>
+<aside class="panel side"><div class="eyebrow">Contexto de clase</div><h2>Información del curso</h2><div id="info" class="block"></div><div class="block"><h2>Apoyos pedagógicos</h2><p class="small">Orientaciones disponibles para este curso.</p><div id="supports"></div></div><button id="prepare" class="primary wide">Preparar registro</button><p class="small" id="selectedCount"></p></aside></div>
+</section>
+<section id="library" class="hidden"><div class="intro"><div><div class="eyebrow">Recursos</div><h1>Biblioteca</h1><p class="muted">Consulta todos los materiales cargados.</p></div></div><div class="panel"><div class="head"><input type="search" id="libSearch" placeholder="Buscar por título, asignatura, nivel u OA…"></div><div id="libRows"></div><div class="pager hidden" id="libPages"></div></div></section>
+<section id="logs" class="hidden"><div class="intro"><div><div class="eyebrow">Registro personal</div><h1>Mi bitácora</h1><p class="muted">Tus registros de reemplazo guardados en el servidor.</p></div><button id="export" class="btn">Exportar CSV</button></div><div class="panel" id="logRows"></div></section>
+<section id="admin" class="hidden"><div class="intro"><div><div class="eyebrow">Gestión del establecimiento</div><h1>Administración</h1><p class="muted">Configura el catálogo y los datos de tu colegio.</p></div><div class="buttons"><button class="primary" id="exportAll">Descargar Excel completo</button><span class="pill">Administrador</span></div></div>
+<div class="warn">Los cambios se guardan en el servidor. El Excel contiene datos personales de estudiantes. Guárdalo en un lugar seguro.</div>
+<div id="stats" class="stats"></div><div id="adminNav" class="adminnav"></div><div class="panel"><div class="head" id="adminHead"></div><div id="adminRows" class="adminlist"></div><div class="pager hidden" id="adminPages"></div></div></section>
+<p class="foot" id="foot">Profesor Volante · v0.4 · Datos del servidor</p>
+</main>
+<dialog id="modal"><button class="btn close" id="close">Cerrar ×</button><div id="modalBody"></div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(async()=>{
+const bootResponse=await fetch('/api/bootstrap');
+if(!bootResponse.ok){location.replace('/');return}
+const boot=await bootResponse.json();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);
+const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
+const dateISO=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const seed=boot.seed;
+const levels=[...new Set(seed.courses.map(c=>c.level))];
+const subjects=[...new Set([...seed.oas,...seed.materials].map(x=>x.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+let state=boot.state, revision=boot.revision, selected=new Set(),page=0,libPage=0,adminPage=0,adminTab='Cursos',view='teacher';
+let saveQueue=Promise.resolve(), saveFailed=false;
+const pageSize=20;
+function toast(m){$('toast').textContent=m;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}
+function openModal(html){$('modalBody').innerHTML=html;$('modal').showModal()}
+$('close').onclick=()=>$('modal').close();
+async function api(path,method='GET',data){
+ const r=await fetch(path,{method,headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});
+ if(r.status===401){location.replace('/');throw Error('Sesión terminada.')}
+ const out=await r.json();if(!r.ok)throw Error(out.error||'No se pudo completar la operación.');return out
+}
+function persist(){
+ if(boot.user.role!=='admin')return;
+ const snapshot=structuredClone(state);
+ saveQueue=saveQueue.then(async()=>{
+  if(saveFailed)return;
+  try{const r=await api('/api/state','PUT',{revision,state:snapshot});revision=r.revision;toast('Cambios guardados en el servidor.')}
+  catch(e){saveFailed=true;$('saveStatus').textContent=e.message+' Recarga la página para recuperar los datos del servidor.';$('saveStatus').classList.remove('hidden')}
+ });
+}
+function opts(el,arr,first){el.innerHTML=(first!==undefined?'<option value="">'+esc(first)+'</option>':'')+arr.map(x=>typeof x==='string'?'<option value="'+esc(x)+'">'+esc(x)+'</option>':'<option value="'+esc(x.value)+'">'+esc(x.label)+'</option>').join('')}
+function showView(v){if(boot.user.role==='admin'&&v!=='admin'||boot.user.role==='teacher'&&v==='admin')return;view=v;['teacher','library','logs','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==v));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===v));if(v==='library')renderLibrary();if(v==='logs')renderLogs();if(v==='admin')renderAdmin()}
+function currentCourse(){return state.courses.find(c=>c.id===$('course').value)}
+function activeCourses(){return state.courses.filter(c=>c.year===state.year&&(!c.school||c.school===state.school))}
+function loadCourses(){const old=$('course').value;opts($('course'),activeCourses().map(c=>({value:c.id,label:c.name})),activeCourses().length?undefined:'Sin cursos');if(activeCourses().some(c=>c.id===old))$('course').value=old;loadSubjects();$('schoolLabel').textContent=state.school+' · '+state.year}
+function loadSubjects(){const c=currentCourse();opts($('subject'),c?(state.catalog[c.level]||[]):[],c&&state.catalog[c.level]?.length?undefined:'Sin asignaturas');loadUnits()}
+function curricular(){const c=currentCourse();return c?state.oas.filter(o=>o.level===c.level&&norm(o.subject)===norm($('subject').value)):[]}
+function loadUnits(){const units=[...new Set(curricular().map(o=>o.unit).filter(Boolean))];opts($('unit'),units,units.length?undefined:'Sin unidades');loadOA()}
+function loadOA(){const os=curricular().filter(o=>o.unit===$('unit').value);opts($('oa'),os.map(o=>({value:o.id,label:'OA '+String(o.number).padStart(2,'0')})),os.length?undefined:'Sin OA');selected.clear();page=0;resetFilters();renderTeacher()}
+function resetFilters(){$('search').value='';$('availability').value='';$('type').value=''}
+function matchesOA(m,o){const c=currentCourse();if(!c||!o)return false;if(m.course&&m.course!==c.id)return false;if(m.level&&m.level!==c.level)return false;
+const same=norm(m.subject)===norm(o.subject);
+const science=norm(o.subject)==='ciencias naturales'&&['biologia','fisica','quimica'].includes(norm(m.subject));
+if(!same&&!science)return false;
+if(!m.level&&!m.course)return false;
+const labels=[...String(m.oa).matchAll(/\bOA\s*0*(\d{1,2})\b/gi)].map(x=>Number(x[1]));
+const codes=String(m.oa).match(/\b[A-Z]{2,}[A-Z0-9]*\s+OA\s*\d{1,2}\b/gi)||[];
+if(codes.length&&codes.some(x=>norm(x).replace(/\s+/g,' ')===norm(o.id).replace(/\s+/g,' ')))return true;
+if(codes.length&&same){const prefix=norm(o.id).split(' ')[0];if(codes.some(x=>norm(x).split(/\s+/)[0]!==prefix))return false}
+return labels.includes(Number(o.number))
+}
+function teacherOA(){return state.oas.find(o=>o.id===$('oa').value&&o.level===currentCourse()?.level&&norm(o.subject)===norm($('subject').value))}
+function relevant(){const o=teacherOA();return state.materials.filter(m=>matchesOA(m,o))}
+function renderTeacher(){const c=currentCourse(),o=teacherOA();$('oaText').textContent=o?o.text:'Selecciona un OA disponible.';
+$('info').innerHTML=c?[['Curso',c.name],['Sala',c.room||'Sin información'],['Ubicación',c.location||'Sin información'],['Orientaciones',c.climate||'Sin información'],['Estudiantes',c.total||'Sin información'],['Materiales habituales',c.materials||'Sin información']].map(([a,b])=>'<div class="kv"><span>'+esc(a)+'</span><strong>'+esc(b)+'</strong></div>').join(''):'<p class="small">No hay curso seleccionado.</p>';
+const ss=c?state.students.filter(s=>s.course===c.id):[];
+$('supports').innerHTML=ss.length?ss.map(s=>'<div class="support"><strong>'+esc(s.name||'Nombre pendiente · '+s.id)+'</strong><p>'+esc(s.support||'Sin orientación registrada')+'</p>'+(s.level?'<span class="tag">'+esc(s.level)+'</span>':'')+'</div>').join(''):'<p class="small">Sin apoyos registrados para este curso.</p>';
+const types=[...new Set(relevant().map(m=>m.type).filter(Boolean))].sort();opts($('type'),types,'Todo tipo');renderResources()}
+function resourceHTML(m,i,choose){return '<article class="resource"><span class="num">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+esc(m.title||m.id)+'</h3><p>'+esc(m.subject)+' · '+esc(m.oa||'Sin OA asociado')+'</p><div class="tags">'+[m.type,m.duration,m.adapt||m.adaptUrl?'Con adaptación':''].filter(Boolean).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div></div><div class="buttons"><button class="primary" data-open="'+esc(m.id)+'">Ver ficha</button>'+(choose?'<button class="btn '+(selected.has(m.id)?'selected':'')+'" data-pick="'+esc(m.id)+'">'+(selected.has(m.id)?'✓ Elegido':'+ Elegir')+'</button>':'')+'</div></article>'}
+function pagination(el,total,p,kind){el.classList.toggle('hidden',total<=pageSize);el.innerHTML='<button class="btn" data-step="'+kind+':-1" '+(p===0?'disabled':'')+'>Anterior</button><span class="small">'+(p+1)+' / '+Math.max(1,Math.ceil(total/pageSize))+'</span><button class="btn" data-step="'+kind+':1" '+((p+1)*pageSize>=total?'disabled':'')+'>Siguiente</button>'}
+function renderResources(){const q=norm($('search').value),t=$('type').value,a=$('availability').value;
+const list=relevant().filter(m=>(!q||norm(m.title+' '+m.id+' '+m.oa).includes(q))&&(!t||m.type===t)&&(!a||(a==='link'&&safeUrl(m.url))||(a==='adapt'&&(m.adapt||m.adaptUrl))||(a==='physical'&&m.location)));
+page=Math.min(page,Math.max(0,Math.ceil(list.length/pageSize)-1));$('count').textContent=list.length+' recursos';$('resources').innerHTML=list.length?list.slice(page*pageSize,(page+1)*pageSize).map((m,i)=>resourceHTML(m,page*pageSize+i,true)).join(''):'<div class="empty">No hay materiales vinculados a este OA o a los filtros actuales. El administrador puede revisar la biblioteca.</div>';
+pagination($('pages'),list.length,page,'teacher');$('selectedCount').textContent=selected.size+' recursos seleccionados.'}
+function renderLibrary(){const q=norm($('libSearch').value);const list=state.materials.filter(m=>norm([m.title,m.subject,m.level,m.oa,m.id].join(' ')).includes(q));libPage=Math.min(libPage,Math.max(0,Math.ceil(list.length/pageSize)-1));$('libRows').innerHTML=list.length?list.slice(libPage*pageSize,(libPage+1)*pageSize).map((m,i)=>resourceHTML(m,libPage*pageSize+i,false)).join(''):'<div class="empty">Sin resultados.</div>';pagination($('libPages'),list.length,libPage,'library')}
+function detail(label,v){return v?'<div class="block"><strong>'+esc(label)+'</strong><p class="pre">'+esc(v)+'</p></div>':''}
+function openResource(id){const m=state.materials.find(x=>x.id===id);if(!m)return;const link=safeUrl(m.url),adapt=safeUrl(m.adaptUrl);openModal('<div class="eyebrow">Ficha de material · '+esc(m.type)+'</div><h2>'+esc(m.title)+'</h2><p class="small">'+esc(m.subject)+' · '+esc(m.level)+' · '+esc(m.oa)+'</p>'+detail('Actividad',m.activity)+detail('Orientaciones de adaptación',m.adapt)+detail('Materiales necesarios',m.needs)+detail('Duración',m.duration)+detail('Ubicación',m.location)+'<div class="buttons block">'+(link?'<a class="primary" target="_blank" rel="noopener noreferrer" href="'+esc(link)+'">Abrir recurso ↗</a>':'<span class="small">Sin enlace web registrado.</span>')+(adapt?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(adapt)+'">Abrir versión adaptada ↗</a>':'')+'</div>')}
+function prepare(){const c=currentCourse(),o=teacherOA();if(!c||!o){toast('Selecciona curso y OA.');return}const ms=relevant();openModal('<div class="eyebrow">Bitácora personal</div><h2>Registrar reemplazo</h2><form id="logForm"><p>'+esc(c.name)+' · '+esc($('subject').value)+' · '+esc(o.id)+'</p><div><label>Fecha</label><input id="logDate" type="date" required value="'+dateISO()+'"></div><div><label>Materiales utilizados</label><div class="scroll">'+ms.map(m=>'<label class="check"><input type="checkbox" name="mat" value="'+esc(m.id)+'" '+(selected.has(m.id)?'checked':'')+'>'+esc(m.title)+'</label>').join('')+'</div><label class="check"><input type="checkbox" name="other">Otro o sin material del banco</label></div><div><label>Adecuaciones aplicadas</label><textarea id="adjust" rows="2"></textarea></div><div><label>Observaciones</label><textarea id="notes" rows="3"></textarea></div><button class="primary">Guardar registro</button></form>');
+$('logForm').onsubmit=async e=>{
+ e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;
+ const ids=[...document.querySelectorAll('[name=mat]:checked')].map(x=>x.value);
+ const record={date:$('logDate').value,course:c.name,subject:$('subject').value,oa:o.id,materials:ids.map(id=>state.materials.find(m=>m.id===id)?.title||id).join(' · '),other:document.querySelector('[name=other]').checked,adjust:$('adjust').value,notes:$('notes').value};
+ try{const saved=await api('/api/logs','POST',record);state.logs.unshift(saved);$('modal').close();void 0;selected.clear();renderResources()}
+ catch(err){toast(err.message)}finally{button.disabled=false}
+}
+}
+
+function renderLogs(){$('logRows').innerHTML=state.logs.length?state.logs.map(l=>'<div class="row"><div class="eyebrow">'+esc(l.date)+'</div><h3>'+esc(l.course)+' · '+esc(l.subject)+' · '+esc(l.oa)+'</h3><p>'+esc(l.materials||'Sin material del banco')+'</p><p>'+esc(l.adjust)+'</p><p>'+esc(l.notes)+'</p></div>').join(''):'<div class="empty">Todavía no hay registros.</div>'}
+$('export').onclick=()=>{if(!state.logs.length){toast('No hay registros.');return}const keys=['date','course','subject','oa','materials','adjust','notes'];const quote=x=>'"'+String(x??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const blob=new Blob(['\ufeff'+[keys.join(','),...state.logs.map(l=>keys.map(k=>quote(l[k])).join(','))].join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bitacora.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+async function renderUsers(){
+ $('adminHead').innerHTML='<div class="line"><h2>Docentes</h2><button class="primary" id="newUser">+ Crear docente</button></div><p class="small">Cada docente ingresa con su usuario y contraseña.</p>';
+ $('adminRows').innerHTML='<div class="empty">Cargando cuentas…</div>';$('adminPages').classList.add('hidden');
+ $('newUser').onclick=()=>userForm();
+ try{
+  const users=await api('/api/users');if(adminTab!=='Docentes')return;
+  $('adminRows').innerHTML=users.length?users.map(u=>'<div class="row"><div class="line"><strong>'+esc(u.username)+'</strong><button class="btn" data-reset="'+u.id+'">Cambiar contraseña</button></div><p>Perfil docente</p></div>').join(''):'<div class="empty">Aún no hay docentes. Crea la primera cuenta.</div>';
+ }catch(e){$('adminRows').textContent=e.message}
+}
+function userForm(id){
+ openModal('<div class="eyebrow">Cuentas</div><h2>'+(id?'Cambiar contraseña':'Crear docente')+'</h2><form id="userForm">'+
+ (id?'':'<div><label for="newUsername">Usuario</label><input id="newUsername" required minlength="3" maxlength="64" pattern="[a-zA-Z0-9_.-]+" autocomplete="off"></div>')+
+ '<div><label for="newPassword">Contraseña</label><input id="newPassword" type="password" required minlength="6" maxlength="128" autocomplete="new-password"></div><p class="small">Mínimo 6 caracteres.</p><button class="primary">Guardar cuenta</button></form>');
+ $('userForm').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+  try{await api(id?'/api/users/'+id+'/password':'/api/users','POST',id?{password:$('newPassword').value}:{username:$('newUsername').value,password:$('newPassword').value});
+   $('modal').close();toast(id?'Contraseña actualizada.':'Docente creado.');renderUsers()
+  }catch(err){toast(err.message)}finally{b.disabled=false}
+ }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(b)userForm(b.dataset.reset)});
+
+const tabs=['Cursos','Asignaturas','Estudiantes NEE','Biblioteca','Currículum','Docentes','Configuración'];
+const collections={'Cursos':'courses','Estudiantes NEE':'students','Biblioteca':'materials','Currículum':'oas'};
+const fields={
+ courses:[['id','ID del curso'],['name','Nombre'],['level','Nivel'],['parallel','Paralelo'],['school','Colegio'],['year','Año'],['room','Sala / pabellón'],['total','Cantidad de estudiantes'],['location','Cómo llegar'],['climate','Orientaciones generales'],['materials','Materiales habituales']],
+ students:[['id','ID del estudiante'],['course','ID del curso'],['name','Nombre'],['type','Tipo NEE'],['support','Orientación pedagógica'],['level','Nivel de apoyo'],['validity','Vigencia']],
+ materials:[['id','ID del material'],['title','Título'],['subject','Asignatura'],['level','Nivel'],['oa','Código OA relacionado'],['url','Enlace'],['adaptUrl','Enlace adaptado'],['type','Tipo'],['location','Ubicación'],['course','ID curso específico (opcional)'],['activity','Actividad'],['adapt','Orientaciones de adaptación'],['needs','Materiales necesarios'],['duration','Duración']],
+ oas:[['id','Código OA'],['subject','Asignatura'],['level','Nivel'],['unit','Unidad'],['number','Número OA'],['text','Texto del OA'],['source','Fuente'],['url','Enlace de planificación']]
+};
+function renderAdmin(){
+ $('stats').innerHTML=[['Cursos',activeCourses().length],['Estudiantes con apoyo',state.students.length],['Materiales',state.materials.length],['OA',state.oas.length]].map(([a,b])=>'<div class="stat"><span class="small">'+a+'</span><b>'+b.toLocaleString('es-CL')+'</b></div>').join('');
+ $('adminNav').innerHTML=tabs.map(t=>'<button class="chip '+(t===adminTab?'active':'')+'" data-tab="'+esc(t)+'">'+esc(t)+'</button>').join('');
+ renderAdminTab()
+}
+let adminQuery='';
+function renderAdminTab(){
+ if(adminTab==='Docentes'){renderUsers();return}
+ const key=collections[adminTab];
+ if(key){
+ $('adminHead').innerHTML='<div class="line"><h2>'+esc(adminTab)+'</h2><div class="buttons"><button class="btn" id="importBtn">Importar Excel</button><button class="primary" id="addBtn">+ Agregar</button></div></div><div class="filters"><input id="adminSearch" type="search" placeholder="Buscar en '+esc(adminTab.toLowerCase())+'…" value="'+esc(adminQuery)+'"></div>';
+ $('addBtn').onclick=()=>editRecord(key);$('importBtn').onclick=()=>importDialog(key);
+ $('adminSearch').oninput=e=>{adminQuery=e.target.value;adminPage=0;adminList(key)};adminList(key)
+ }else if(adminTab==='Asignaturas'){
+ $('adminHead').innerHTML='<h2>Catálogo por nivel</h2><p class="small">Define las asignaturas disponibles para cada nivel del colegio.</p>';
+ $('adminRows').innerHTML=[...new Set([...levels,...state.courses.map(c=>c.level).filter(Boolean)])].map(l=>'<div class="row"><div class="line"><strong>'+esc(l)+'</strong><button class="btn" data-level="'+esc(l)+'">Editar</button></div><p>'+esc((state.catalog[l]||[]).join(' · ')||'Sin asignaturas')+'</p></div>').join('');$('adminPages').classList.add('hidden')
+ }else{
+ $('adminHead').innerHTML='<h2>Configuración del colegio</h2>';$('adminRows').innerHTML='<form class="row" id="settings"><div><label>Nombre del colegio</label><input id="schoolName" required value="'+esc(state.school)+'"></div><div><label>Año activo</label><input id="activeYear" type="number" min="2000" max="2100" required value="'+esc(state.year)+'"></div><button class="primary">Guardar configuración</button></form>';$('adminPages').classList.add('hidden');
+ $('settings').onsubmit=e=>{e.preventDefault();const old=state.school;state.school=$('schoolName').value.trim();state.courses.forEach(c=>{if(c.school===old)c.school=state.school});state.year=$('activeYear').value;persist();loadCourses();renderAdmin();void 0}
+ }
+}
+function adminList(key){const q=norm(adminQuery);const list=state[key].filter(r=>norm(Object.values(r).join(' ')).includes(q));adminPage=Math.min(adminPage,Math.max(0,Math.ceil(list.length/pageSize)-1));
+ $('adminRows').innerHTML=list.length?list.slice(adminPage*pageSize,(adminPage+1)*pageSize).map(r=>'<div class="row"><div class="line"><strong>'+esc(r.name||r.title||r.id)+'</strong><button class="btn" data-edit="'+esc(r.id)+'">Editar</button></div><p>'+esc(key==='courses'?[r.id,r.level,r.year].join(' · '):key==='students'?[r.course,r.support].join(' · '):key==='materials'?[r.id,r.subject,r.level,r.oa].join(' · '):[r.id,r.subject,r.level,r.unit].join(' · '))+'</p></div>').join(''):'<div class="empty">Sin resultados.</div>';
+ pagination($('adminPages'),list.length,adminPage,'admin')
+}
+function editLevel(l){const all=[...new Set([...subjects,...(state.catalog[l]||[])])].sort((a,b)=>a.localeCompare(b,'es'));openModal('<div class="eyebrow">Catálogo</div><h2>Asignaturas · '+esc(l)+'</h2><form id="levelForm"><div class="scroll">'+all.map(s=>'<label class="check"><input type="checkbox" name="sub" value="'+esc(s)+'" '+((state.catalog[l]||[]).includes(s)?'checked':'')+'>'+esc(s)+'</label>').join('')+'</div><div><label>Agregar nombre de asignatura</label><input id="newSubject" placeholder="Opcional"></div><button class="primary">Guardar catálogo</button></form>');
+ $('levelForm').onsubmit=e=>{e.preventDefault();const a=[...document.querySelectorAll('[name=sub]:checked')].map(x=>x.value);const n=$('newSubject').value.trim();if(n&&!a.includes(n)){a.push(n);if(!subjects.includes(n))subjects.push(n)}state.catalog[l]=a.sort();persist();$('modal').close();loadCourses();renderAdmin();void 0}
+}
+function editRecord(key,id){const rec=state[key].find(r=>r.id===id);const fs=fields[key];openModal('<div class="eyebrow">Administración</div><h2>'+(rec?'Editar registro':'Nuevo registro')+'</h2><form id="editForm">'+fs.map(([k,label])=>'<div><label for="f_'+k+'">'+esc(label)+'</label>'+(k==='level'&&key!=='students'?'<input id="f_'+k+'" list="levelsList" value="'+esc(rec?.[k]||'')+'">':k==='course'&&key==='students'?'<select id="f_course">'+state.courses.map(c=>'<option value="'+esc(c.id)+'" '+(rec?.course===c.id?'selected':'')+'>'+esc(c.name+' · '+c.year)+'</option>').join('')+'</select>':['support','type','text','activity','adapt','needs','location','materials','climate'].includes(k)?'<textarea id="f_'+k+'" rows="2">'+esc(rec?.[k]||'')+'</textarea>':'<input id="f_'+k+'" '+(['id','name','title','subject','number'].includes(k)?'required ':'')+'value="'+esc(rec?.[k]||'')+'" '+(k==='id'&&rec?'readonly':'')+'>')+'</div>').join('')+'<datalist id="levelsList">'+levels.map(l=>'<option value="'+esc(l)+'">').join('')+'</datalist><div class="buttons"><button class="primary">Guardar</button>'+(rec?'<button type="button" class="btn" id="deleteRec">Eliminar</button>':'')+'</div></form>');
+ $('editForm').onsubmit=e=>{e.preventDefault();const r=Object.fromEntries(fs.map(([k])=>[k,$('f_'+k).value.trim()]));if(!r.id){toast('El ID es obligatorio.');return}if(!rec&&state[key].some(x=>x.id===r.id)){toast('El ID ya existe.');return}
+ if(key==='courses'&&(!r.level||!r.year)){toast('Indica nivel y año.');return}
+ if(key==='students'&&!state.courses.some(c=>c.id===r.course)){toast('Selecciona un curso válido.');return}
+ if(rec)Object.assign(rec,r);else state[key].push(r);persist();$('modal').close();loadCourses();renderAdmin();void 0}
+ if(rec)$('deleteRec').onclick=()=>{if(key==='courses'&&state.students.some(s=>s.course===id)){toast('Reasigna primero los estudiantes de este curso.');return}if(confirm('¿Eliminar este registro?')){state[key]=state[key].filter(r=>r.id!==id);persist();$('modal').close();loadCourses();renderAdmin();void 0}}
+}
+const sheetNames={courses:'Cursos',students:'Estudiantes_Diversidad',materials:'Biblioteca_Materiales',oas:'OA_Plan'};
+const importMap={
+ courses:{id:'ID_Curso',year:'Año_Curso',name:'Nombre_Curso',level:'Nivel_Key',parallel:'Paralelo',school:'Liceo',room:'Pabellon_Sala',total:'Total_Alumnos',climate:'Clima_General (Obs)',location:'Como_Llegar / Ubicación',materials:'Materiales_que_necesita_el_curso'},
+ students:{id:'ID_Estudiante',course:'ID_Curso',name:'Nombre_Estudiante',type:'Tipo_NEE',support:'Sugerencia_Pedagogica',level:'Nivel_de_Apoyo (Bajo/Medio/Alto)',validity:'Vigencia_Informe'},
+ materials:{id:'ID_Material',title:'Titulo',subject:'Asignatura',level:'Nivel_Key',url:'Link_Normal',oa:'OA_Relacionado',adaptUrl:'Link_Adaptado',type:'Tipo',location:'Donde_Esta (ubicación física o carpeta)',course:'Solo_para_ID_Curso (opcional)',activity:'Actividad (inicio, desarrollo, cierre)',adapt:'Versión adaptada NEE',needs:'Materiales necesarios',duration:'Duración'},
+ oas:{id:'OA_ID (auto)',subject:'Materia',level:'Nivel_Key',unit:'Unidad / Eje',text:'OA_Texto',number:'N°_OA',source:'Fuente / Estado',url:'Link_Planificacion'}
+};
+const headerKey=s=>norm(s).replace(/[^a-z0-9]/g,'');
+function importDialog(key){openModal('<div class="eyebrow">Importación local</div><h2>Importar '+esc(sheetNames[key])+'</h2><p class="small">Selecciona un archivo .xlsx con la hoja '+esc(sheetNames[key])+' o una hoja con los encabezados de tu plantilla. Se actualizarán los registros con el mismo ID. En estudiantes, la carga sustituye los registros DEMO de los cursos importados.</p>'+(key==='students'?'<p class="warn">Los nombres y orientaciones quedarán guardados en este navegador. No se enviarán a un servidor.</p>':'')+'<form id="importForm"><input type="file" id="file" accept=".xlsx" required><button class="primary">Revisar archivo</button></form><div id="preview"></div>');
+ $('importForm').onsubmit=async e=>{e.preventDefault();const file=$('file').files[0];if(!file)return;$('preview').textContent='Leyendo archivo…';
+ try{const table=await readXlsx(file,sheetNames[key]);const map=importMap[key],headers=(table[0]||[]).map(headerKey);const positions=Object.fromEntries(Object.entries(map).map(([k,h])=>[k,headers.indexOf(headerKey(h))]));if(positions.id<0)throw Error('Falta el encabezado de ID esperado.');
+ const required={courses:['id','name','level'],students:['id','course','name'],materials:['id','title','subject'],oas:['id','subject','level','text']}[key];
+ const valid=[],errors=[],seen=new Set();
+ table.slice(1).forEach((r,i)=>{if(!r.some(x=>String(x||'').trim()))return;const obj=Object.fromEntries(Object.keys(map).map(k=>[k,positions[k]>=0?String(r[positions[k]]??'').trim():'']));
+ if(key==='courses'){obj.year=String(obj.year||r[headers.indexOf(headerKey('Año'))]||obj.id.slice(-4));if(!obj.school)obj.school=state.school}
+ if(key==='students'&&obj.level&&!['bajo','medio','alto'].includes(norm(obj.level)))obj.level='';
+ if(required.some(k=>!obj[k])||seen.has(obj.id)||(key==='students'&&!state.courses.some(c=>c.id===obj.course))){errors.push(i+2);return}seen.add(obj.id);valid.push(obj)});
+ $('preview').innerHTML='<div class="block"><strong>'+valid.length+' registros válidos</strong><p class="small">'+errors.length+' filas omitidas por datos incompletos, ID repetido o curso inexistente.'+(errors.length?' Filas: '+errors.slice(0,12).join(', '):'')+'</p><button class="primary wide" id="confirmImport" '+(!valid.length?'disabled':'')+'>Confirmar importación</button></div>';
+ $('confirmImport').onclick=()=>{const existing=new Map(state[key].map(r=>[r.id,r]));if(key==='students'){const courses=new Set(valid.map(r=>r.course));for(const [id,r] of existing)if(id.startsWith('DEMO-')&&courses.has(r.course))existing.delete(id)}valid.forEach(r=>existing.set(r.id,{...existing.get(r.id),...r}));state[key]=[...existing.values()];if(key==='oas'||key==='materials')for(const r of valid){if(r.level&&r.subject){state.catalog[r.level]??=[];if(!state.catalog[r.level].includes(r.subject))state.catalog[r.level].push(r.subject)}}persist();$('modal').close();loadCourses();renderAdmin();void 0};
+ }catch(err){$('preview').textContent='No se pudo importar: '+err.message}}
+}
+// Lector XLSX local. Solo lee valores almacenados, sin ejecutar fórmulas o macros.
+async function readXlsx(file,wanted){
+ if(!globalThis.DecompressionStream)throw Error('Usa una versión reciente de Chrome o Edge.');
+ const buf=await file.arrayBuffer(),v=new DataView(buf),bytes=new Uint8Array(buf),dec=new TextDecoder();let end=-1;
+ for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){end=i;break}
+ if(end<0)throw Error('El archivo no es un XLSX válido.');
+ let p=v.getUint32(end+16,true);const n=v.getUint16(end+10,true),entries=new Map();
+ for(let i=0;i<n;i++){if(v.getUint32(p,true)!==0x02014b50)throw Error('Archivo ZIP dañado.');
+ const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),offset=v.getUint32(p+42,true),name=dec.decode(bytes.slice(p+46,p+46+nl));
+ entries.set(name,{method,size,offset});p+=46+nl+el+cl}
+ async function read(name){const e=entries.get(name);if(!e)throw Error('Falta '+name);const start=e.offset+30+v.getUint16(e.offset+26,true)+v.getUint16(e.offset+28,true),raw=bytes.slice(start,start+e.size);
+ if(e.method===0)return dec.decode(raw);if(e.method!==8)throw Error('Compresión no compatible.');
+ const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(stream).text()}
+ const parse=s=>{const x=new DOMParser().parseFromString(s,'application/xml');if(x.querySelector('parsererror'))throw Error('XML inválido.');return x};
+ const elems=(x,n)=>[...x.getElementsByTagName('*')].filter(e=>e.localName===n);
+ const wb=parse(await read('xl/workbook.xml')),sheets=elems(wb,'sheet');const sh=sheets.find(s=>norm(s.getAttribute('name'))===norm(wanted))||sheets[0];if(!sh)throw Error('Sin hojas.');
+ const rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+ const rel=parse(await read('xl/_rels/workbook.xml.rels'));const target=elems(rel,'Relationship').find(r=>r.getAttribute('Id')===rid)?.getAttribute('Target');if(!target)throw Error('Hoja no encontrada.');
+ const path=target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'');
+ const shared=entries.has('xl/sharedStrings.xml')?elems(parse(await read('xl/sharedStrings.xml')),'si').map(si=>elems(si,'t').map(t=>t.textContent).join('')):[];
+ const sheet=parse(await read(path));return elems(sheet,'row').map(row=>{const out=[];for(const c of [...row.children].filter(e=>e.localName==='c')){const ref=c.getAttribute('r')||'',letters=ref.match(/^[A-Z]+/)?.[0]||'';let col=0;for(const ch of letters)col=col*26+ch.charCodeAt(0)-64;const type=c.getAttribute('t'),val=elems(c,'v')[0]?.textContent||'';out[col-1]=type==='s'?shared[Number(val)]||'':type==='inlineStr'?elems(c,'t').map(t=>t.textContent).join(''):val}return out});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.page)showView(d.page);
+ if(d.pick){selected.has(d.pick)?selected.delete(d.pick):selected.add(d.pick);renderResources()}
+ if(d.open)openResource(d.open);
+ if(d.tab){adminTab=d.tab;adminQuery='';adminPage=0;renderAdmin()}
+ if(d.level)editLevel(d.level);
+ if(d.edit)editRecord(collections[adminTab],d.edit);
+ if(d.step){const [k,n]=d.step.split(':');if(k==='teacher'){page+=Number(n);renderResources()}if(k==='library'){libPage+=Number(n);renderLibrary()}if(k==='admin'){adminPage+=Number(n);adminList(collections[adminTab])}}
+});
+$('course').onchange=loadSubjects;$('subject').onchange=loadUnits;$('unit').onchange=loadOA;$('oa').onchange=()=>{selected.clear();page=0;resetFilters();renderTeacher()};
+$('search').oninput=()=>{page=0;renderResources()};$('type').onchange=$('availability').onchange=()=>{page=0;renderResources()};
+$('libSearch').oninput=()=>{libPage=0;renderLibrary()};$('prepare').onclick=prepare;
+$('account').textContent=boot.user.username+' · '+(boot.user.role==='admin'?'Administrador':'Docente');
+$('logout').onclick=async()=>{try{await api('/api/logout','POST',{});location.replace('/')}catch(e){toast(e.message)}};
+document.querySelectorAll('[data-page]').forEach(b=>{
+ const allowed=boot.user.role==='admin'?b.dataset.page==='admin':b.dataset.page!=='admin';
+ b.classList.toggle('hidden',!allowed);
+});
+loadCourses();const c=activeCourses().find(c=>c.level==='2M'&&c.parallel==='C')||activeCourses()[0];if(c){$('course').value=c.id;loadSubjects();const sub=(state.catalog[c.level]||[]).find(s=>norm(s)==='matematicas');if(sub){$('subject').value=sub;loadUnits();if([...$('unit').options].some(o=>o.value==='Geometría')){$('unit').value='Geometría';loadOA();const o=[...$('oa').options].find(x=>x.textContent==='OA 08');if(o){$('oa').value=o.value;renderTeacher()}}}}renderLogs();showView(boot.user.role==='admin'?'admin':'teacher');
+
+// Exportación del libro original completo. Los cambios se aplican a las hojas de datos.
+const xmlNS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const relNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const pkgNS='http://schemas.openxmlformats.org/package/2006/relationships';
+const ctNS='http://schemas.openxmlformats.org/package/2006/content-types';
+const originals=boot.originalRows;
+const parseXML=s=>{const d=new DOMParser().parseFromString(s,'application/xml');if(d.querySelector('parsererror'))throw Error('XML inválido en el libro.');return d};
+const elements=(d,n)=>[...d.getElementsByTagNameNS('*',n)];
+const serialize=d=>new XMLSerializer().serializeToString(d);
+async function originalBytes(){const r=await fetch('/api/original');if(!r.ok)throw Error('No está disponible el libro original.');return new Uint8Array(await r.arrayBuffer())}
+async function unzipAll(bytes){
+ const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let end=-1;
+ for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){end=i;break}
+ if(end<0)throw Error('Libro original inválido.');
+ let p=v.getUint32(end+16,true);const count=v.getUint16(end+10,true),files=new Map(),dec=new TextDecoder();
+ for(let i=0;i<count;i++){
+  if(v.getUint32(p,true)!==0x02014b50)throw Error('Directorio ZIP inválido.');
+  const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);
+  const name=dec.decode(bytes.slice(p+46,p+46+nl)),start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),raw=bytes.slice(start,start+size);
+  if(method===0)files.set(name,raw);
+  else if(method===8){
+   if(!globalThis.DecompressionStream)throw Error('Usa Chrome o Edge actualizado.');
+   const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+   files.set(name,new Uint8Array(await new Response(stream).arrayBuffer()));
+  }else throw Error('Compresión no compatible.');
+  p+=46+nl+el+cl;
+ }
+ return files;
+}
+const enc=new TextEncoder(),dec=new TextDecoder();
+const crcTable=Uint32Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+function crc32(b){let c=0xffffffff;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function zipStore(files){
+ const chunks=[],central=[];let offset=0,centralSize=0;
+ for(const [name,data] of files){
+  const n=enc.encode(name),b=typeof data==='string'?enc.encode(data):data,crc=crc32(b);
+  const lh=new Uint8Array(30+n.length),l=new DataView(lh.buffer);
+  l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint16(12,33,true);
+  l.setUint32(14,crc,true);l.setUint32(18,b.length,true);l.setUint32(22,b.length,true);l.setUint16(26,n.length,true);lh.set(n,30);
+  const ch=new Uint8Array(46+n.length),c=new DataView(ch.buffer);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint16(14,33,true);
+  c.setUint32(16,crc,true);c.setUint32(20,b.length,true);c.setUint32(24,b.length,true);c.setUint16(28,n.length,true);c.setUint32(42,offset,true);ch.set(n,46);
+  chunks.push(lh,b);central.push(ch);offset+=lh.length+b.length;centralSize+=ch.length;
+ }
+ const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.size,true);e.setUint16(10,files.size,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+ return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const columns={
+ courses:{id:'A',year:'R',name:'B',level:'C',parallel:'D',school:'E',room:'F',total:'G',climate:'I',location:'K',materials:'L'},
+ students:{id:'A',course:'B',name:'C',type:'D',validity:'E',support:'F',level:'G'},
+ materials:{id:'A',title:'B',subject:'C',level:'D',url:'E',oa:'F',adaptUrl:'G',type:'H',location:'I',course:'J',activity:'K',adapt:'L',needs:'M',duration:'N'},
+ oas:{id:'A',subject:'B',level:'C',unit:'D',text:'E',url:'H',number:'I',source:'J'}
+};
+const sheetFor={courses:'Cursos',students:'Estudiantes_Diversidad',materials:'Biblioteca_Materiales',oas:'OA_Plan'};
+function colNumber(s){let n=0;for(const ch of s)n=n*26+ch.charCodeAt(0)-64;return n}
+function cleanXML(s){return String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'')}
+function putCell(doc,row,col,rowN,value,numeric=false){
+ const ref=col+rowN;let cell=elements(row,'c').find(c=>c.getAttribute('r')===ref);
+ if(!cell){cell=doc.createElementNS(xmlNS,'c');cell.setAttribute('r',ref);
+  const next=[...row.children].find(c=>c.localName==='c'&&colNumber((c.getAttribute('r')||'').replace(/\d/g,''))>colNumber(col));
+  row.insertBefore(cell,next||null);
+ }
+ while(cell.firstChild)cell.removeChild(cell.firstChild);
+ const str=cleanXML(value);
+ if(numeric&&str!==''&&Number.isFinite(Number(str))){cell.setAttribute('t','n');const v=doc.createElementNS(xmlNS,'v');v.textContent=str;cell.appendChild(v)}
+ else if(str===''){cell.removeAttribute('t')}
+ else{cell.setAttribute('t','inlineStr');const is=doc.createElementNS(xmlNS,'is'),t=doc.createElementNS(xmlNS,'t');t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');t.textContent=str;is.appendChild(t);cell.appendChild(is)}
+}
+function patchSheet(xml,key){
+ const doc=parseXML(xml),sheetData=elements(doc,'sheetData')[0];if(!sheetData)throw Error('Hoja de datos inválida.');
+ const rows=new Map([...sheetData.children].filter(r=>r.localName==='row').map(r=>[Number(r.getAttribute('r')),r]));
+ let last=Math.max(1,...rows.keys());const now=new Map(state[key].map(r=>[r.id,r])),base=new Map(seed[key].map(r=>[r.id,r]));
+ for(const [id,n] of Object.entries(originals[key])){
+  const row=rows.get(n);if(!now.has(id)&&row)sheetData.removeChild(row);
+  else if(row){const rec=now.get(id),old=base.get(id)||{};
+   for(const [field,col] of Object.entries(columns[key]))if(String(rec[field]??'')!==String(old[field]??''))putCell(doc,row,col,n,rec[field],['number','total'].includes(field));
+  }
+ }
+ for(const [id,rec] of now){
+  if(Object.hasOwn(originals[key],id))continue;
+  const n=++last,row=doc.createElementNS(xmlNS,'row');row.setAttribute('r',n);sheetData.appendChild(row);
+  for(const [field,col] of Object.entries(columns[key]))putCell(doc,row,col,n,rec[field],['number','total'].includes(field));
+ }
+ const dim=elements(doc,'dimension')[0];if(dim){const old=dim.getAttribute('ref')||'A1';const endCol=old.match(/:([A-Z]+)/)?.[1]||'A';const maxCol=colNumber(endCol)>=14?endCol:({courses:'Q',students:'I',materials:'Q',oas:'S'}[key]);dim.setAttribute('ref','A1:'+maxCol+last)}
+ return serialize(doc);
+}
+function simpleSheet(rows){
+ const x=s=>cleanXML(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ function col(n){let s='';while(n){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26)}return s}
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="'+xmlNS+'"><sheetData>'+rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>'<c r="'+col(j+1)+(i+1)+'" t="inlineStr"><is><t xml:space="preserve">'+x(v)+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>';
+}
+async function exportWorkbook(){
+ const btn=$('exportAll');btn.disabled=true;btn.textContent='Preparando libro…';
+ try{
+  await saveQueue;if(saveFailed)throw Error('Hay cambios sin guardar.');
+  if(!boot.hasOriginal){exportDemoWorkbook();return}
+  const files=await unzipAll(await originalBytes());
+  const wb=parseXML(dec.decode(files.get('xl/workbook.xml'))),rels=parseXML(dec.decode(files.get('xl/_rels/workbook.xml.rels'))),types=parseXML(dec.decode(files.get('[Content_Types].xml')));
+  const sheets=elements(wb,'sheet'),relationships=elements(rels,'Relationship'),sheetRoot=elements(wb,'sheets')[0];
+  const pathFor=name=>{const s=sheets.find(x=>x.getAttribute('name')===name);if(!s)throw Error('Falta la hoja '+name);
+   const rid=s.getAttributeNS(relNS,'id')||s.getAttribute('r:id'),target=relationships.find(r=>r.getAttribute('Id')===rid)?.getAttribute('Target');
+   if(!target)throw Error('Relación de hoja inválida.');return target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'')};
+  for(const key of Object.keys(columns)){const path=pathFor(sheetFor[key]);files.set(path,enc.encode(patchSheet(dec.decode(files.get(path)),key)))}
+  // Configuración del año activo en la celda original de Cursos.
+  const coursePath=pathFor('Cursos'),cdoc=parseXML(dec.decode(files.get(coursePath)));
+  const header=elements(cdoc,'row').find(r=>r.getAttribute('r')==='1');if(header)putCell(cdoc,header,'R',1,'Año_Curso');
+  for(const [id,n] of Object.entries(originals.courses)){const c=state.courses.find(x=>x.id===id),row=elements(cdoc,'row').find(r=>r.getAttribute('r')===String(n));if(c&&row)putCell(cdoc,row,'R',n,c.year,true)}
+  const dim=elements(cdoc,'dimension')[0];if(dim){const ref=dim.getAttribute('ref')||'A1';dim.setAttribute('ref','A1:R'+(ref.match(/\d+$/)?.[0]||'200'))}
+  const row2=elements(cdoc,'row').find(r=>r.getAttribute('r')==='2');if(row2)putCell(cdoc,row2,'P',2,state.year,true);
+  files.set(coursePath,enc.encode(serialize(cdoc)));
+  let maxSheet=Math.max(...sheets.map(s=>Number(s.getAttribute('sheetId')))),maxRel=Math.max(...relationships.map(r=>Number(r.getAttribute('Id').replace(/^rId/,''))||0));
+  let maxFile=Math.max(...[...files.keys()].map(k=>Number(k.match(/^xl\/worksheets\/sheet(\d+)\.xml$/)?.[1]||0)));
+  const extra=[
+   ['Catalogo_Colegio',[['Nivel_Key','Asignatura'],...Object.entries(state.catalog).flatMap(([l,ss])=>ss.map(s=>[l,s]))]],
+   ['Bitacora_Docente',[['Fecha','Docente','Curso','Asignatura','OA','Materiales','Otro','Adecuaciones','Observaciones'],...state.logs.map(l=>[l.date,l.username,l.course,l.subject,l.oa,l.materials,l.other?'Sí':'No',l.adjust,l.notes])]],
+   ['Configuracion_Colegio',[['Clave','Valor'],['Colegio',state.school],['Año activo',state.year]]]
+  ];
+  for(const [name,rows] of extra){
+   const rid='rId'+(++maxRel),path='xl/worksheets/sheet'+(++maxFile)+'.xml';
+   const s=wb.createElementNS(xmlNS,'sheet');s.setAttribute('name',name);s.setAttribute('sheetId',++maxSheet);s.setAttributeNS(relNS,'r:id',rid);sheetRoot.appendChild(s);
+   const r=rels.createElementNS(pkgNS,'Relationship');r.setAttribute('Id',rid);r.setAttribute('Type',relNS+'/worksheet');r.setAttribute('Target',path.slice(3));rels.documentElement.appendChild(r);
+   const ct=types.createElementNS(ctNS,'Override');ct.setAttribute('PartName','/'+path);ct.setAttribute('ContentType','application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml');types.documentElement.appendChild(ct);
+   files.set(path,enc.encode(simpleSheet(rows)));
+  }
+  files.set('xl/workbook.xml',enc.encode(serialize(wb)));files.set('xl/_rels/workbook.xml.rels',enc.encode(serialize(rels)));files.set('[Content_Types].xml',enc.encode(serialize(types)));
+  const blob=zipStore(files),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Profesor_Volante_completo_'+dateISO()+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  toast('Libro completo preparado para descargar.');
+ }catch(err){toast('No se pudo exportar: '+err.message)}
+ finally{btn.disabled=false;btn.textContent='Descargar Excel completo'}
+}
+function exportDemoWorkbook(){
+ const sheets=Object.entries(sheetFor).map(([key,name])=>{
+  const keys=Object.keys(importMap[key]),headers=keys.map(k=>importMap[key][k]);
+  return [name,[headers,...state[key].map(r=>keys.map(k=>r[k]??''))]];
+ });
+ sheets.push(['Catalogo_Colegio',[['Nivel_Key','Asignatura'],...Object.entries(state.catalog).flatMap(([l,ss])=>ss.map(s=>[l,s]))]]);
+ sheets.push(['Bitacora_Docente',[['Fecha','Docente','Curso','Asignatura','OA','Materiales','Adecuaciones','Observaciones'],...state.logs.map(l=>[l.date,l.username,l.course,l.subject,l.oa,l.materials,l.adjust,l.notes])]]);
+ sheets.push(['Configuracion_Colegio',[['Clave','Valor'],['Colegio',state.school],['Año activo',state.year]]]);
+ const files=new Map(),x=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+ const rel='http://schemas.openxmlformats.org/package/2006/relationships';
+ files.set('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="'+ctNS+'"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>');
+ files.set('_rels/.rels','<?xml version="1.0"?><Relationships xmlns="'+rel+'"><Relationship Id="rId1" Type="'+relNS+'/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+ files.set('xl/workbook.xml','<?xml version="1.0"?><workbook xmlns="'+xmlNS+'" xmlns:r="'+relNS+'"><sheets>'+sheets.map(([n],i)=>'<sheet name="'+x(n)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>');
+ files.set('xl/_rels/workbook.xml.rels','<?xml version="1.0"?><Relationships xmlns="'+rel+'">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+relNS+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>');
+ sheets.forEach(([n,rows],i)=>files.set('xl/worksheets/sheet'+(i+1)+'.xml',simpleSheet(rows)));
+ const url=URL.createObjectURL(zipStore(files)),a=document.createElement('a');a.href=url;a.download='Profesor_Volante_completo_'+dateISO()+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ toast('Libro completo preparado.');
+}
+
+$('exportAll').onclick=exportWorkbook;
+
+})().catch(e=>{document.body.textContent='No se pudo iniciar la aplicación. Recarga la página.';console.error(e)});
+</script></body></html>
