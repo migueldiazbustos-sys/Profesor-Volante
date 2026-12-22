@@ -13,7 +13,7 @@ No calcular cobertura real ni sugerir OA según calendario. La plataforma no tie
 - Los OA y BAD provienen del Excel ministerial compartido. El colegio puede adaptar su catálogo.
 - Un Excel completo descargable reúne las actualizaciones de administración y las bitácoras.
 - El proyecto actual es un prototipo para un colegio piloto.
-- No publicar datos reales de estudiantes, credenciales, bases SQLite ni libros originales.
+- El repositorio es privado y versiona `private/` con los datos reales del colegio piloto (decisión de Miguel, 22 dic 2026). No publicar credenciales ni bases SQLite, y no volver público el repositorio.
 
 ## Arquitectura
 
@@ -23,7 +23,7 @@ Node.js 24 sin paquetes externos, HTTP nativo, SQLite y sesiones en memoria. Las
 - `src/db.js` inicializa SQLite y maneja contraseñas.
 - `public/app.html` contiene interfaz y exportación XLSX.
 - `public/login.html` contiene acceso.
-- `private/` guarda el Excel original y datos iniciales, excluidos de Git.
+- `private/` guarda el Excel original y datos iniciales, versionados en este repositorio privado.
 - `data/` guarda SQLite, excluido de Git.
 
 ## Comandos
@@ -38,7 +38,7 @@ Lee README.md para instalación, recuperación de datos y configuración de una 
 
 ## Para el siguiente chat
 
-Inspecciona primero el código y ejecuta las pruebas. Mantén los datos privados fuera del repositorio. Implementa cambios en una versión nueva y prueba permisos del servidor además de la interfaz. La exportación XLSX conserva el libro original cuando está disponible. En una instalación de demostración genera un libro nuevo.
+Inspecciona primero el código y ejecuta las pruebas. Mantén el repositorio privado. Implementa cambios en una versión nueva y prueba permisos del servidor además de la interfaz. La exportación XLSX conserva el libro original cuando está disponible. En una instalación de demostración genera un libro nuevo.
 
 Pendientes conocidos
 

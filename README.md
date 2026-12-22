@@ -18,7 +18,9 @@ En Administración, abre **Docentes** para crear las cuentas de los profesores. 
 
 ## Datos
 
-Este repositorio trae solo datos ficticios de demostración (`src/demo-seed.json`). Los datos reales del colegio, incluidos los de estudiantes, van en la carpeta `private/` (`seed.json`, `originalRows.json`, `original.xlsx`), que está excluida de Git y nunca debe subirse. Si existe `private/` antes del primer inicio, la base se crea con esos datos.
+La carpeta `private/` trae los datos reales del colegio (`seed.json`, `originalRows.json`, `original.xlsx`): cursos, OA, materiales y estudiantes con sus apoyos NEE. Al iniciar por primera vez, la base se crea con esos datos. Si `private/` no existe, se usa la demo ficticia de `src/demo-seed.json`.
+
+**Este repositorio debe seguir siendo privado.** Contiene información personal de estudiantes menores de edad, y lo que entra a Git queda en el historial aunque luego se borre. No lo hagas público ni des acceso a personas que no deban ver esos datos.
 
 ## Estructura
 
