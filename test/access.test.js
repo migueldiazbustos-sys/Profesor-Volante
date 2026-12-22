@@ -32,13 +32,16 @@ test('cuentas, permisos, persistencia y bitácoras separadas', async () => {
     const t=(await call('/api/login','POST',{username:'profe_test',password:'clave123'})).cookie;
     const t2=(await call('/api/login','POST',{username:'profe_dos',password:'clave456'})).cookie;
     const boot=await call('/api/bootstrap','GET',undefined,t);assert.equal(boot.data.user.role,'teacher');
-    assert.equal(boot.data.hasOriginal,false);assert.equal(boot.data.state.students[0].type,undefined);
+    assert.equal(boot.data.hasOriginal,false);assert.equal(boot.data.seed,undefined);assert.deepEqual(boot.data.levels,['2M']);assert.deepEqual(boot.data.subjects,['Matematicas']);
+    assert.equal((await call('/api/export-base','GET',undefined,t)).status,403);assert.equal(boot.data.state.students[0].type,undefined);
     assert.equal((await call('/api/users','GET',undefined,t)).status,403);
     assert.equal((await call('/api/state','PUT',{revision:1,state:boot.data.state},t)).status,403);
     assert.equal((await call('/api/logs','POST',{date:'2027-03-04',course:'2° medio C',oa:'MA2M OA 08',notes:'Prueba'},t)).status,201);
     assert.equal((await call('/api/bootstrap','GET',undefined,t)).data.state.logs.length,1);
     assert.equal((await call('/api/bootstrap','GET',undefined,t2)).data.state.logs.length,0);
     const ab=(await call('/api/bootstrap','GET',undefined,a)).data;
+    const eb=await call('/api/export-base','GET',undefined,a);assert.equal(eb.status,200);assert.equal(eb.data.seed.courses.length,1);assert.deepEqual(eb.data.originalRows,{});
+    const gz=await fetch(base+'/api/bootstrap',{headers:{Cookie:a,'Accept-Encoding':'gzip'}});assert.equal(gz.headers.get('content-encoding'),'gzip');assert.equal((await gz.json()).user.role,'admin');
     assert.equal(ab.state.logs[0].username,'profe_test');
     ab.state.school='Colegio actualizado';
     assert.equal((await call('/api/state','PUT',{revision:ab.revision,state:ab.state},a)).status,200);

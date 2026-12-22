@@ -2,6 +2,7 @@ import http from 'node:http';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { openDatabase, root, privateDir, readPrivate, hashPassword, verifyPassword, validateCredentials } from './db.js';
 
 const db = openDatabase();
@@ -19,15 +20,21 @@ const originalRows = readPrivate('originalRows.json', {});
 const baseline = readPrivate('seed.json', null);
 
 function send(res, status, body, type = 'application/json; charset=utf-8', headers = {}) {
+  let payload = type.startsWith('application/json') ? JSON.stringify(body) : body;
+  const compress = (type.startsWith('application/json') || type.startsWith('text/')) &&
+    Buffer.byteLength(payload) > 1024 && /\bgzip\b/.test(res.req?.headers['accept-encoding'] || '');
+  if (compress) { payload = gzipSync(payload); headers = { 'Content-Encoding':'gzip', ...headers }; }
   res.writeHead(status, {
     'Content-Type': type, 'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'same-origin',
     'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+    'Vary': 'Accept-Encoding',
     ...headers
   });
-  res.end(type.startsWith('application/json') ? JSON.stringify(body) : body);
+  res.end(payload);
 }
+function sortedUnique(values) { return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')); }
 function session(req) {
   const token = (req.headers.cookie || '').split(';').map(s => s.trim()).find(s => s.startsWith('pv_session='))?.slice(11);
   const s = sessions.get(token);
@@ -103,10 +110,11 @@ const server = http.createServer(async (req, res) => {
     if (method === 'GET' && path === '/api/bootstrap') {
       const { state, revision } = getState();
       const admin = user.role === 'admin';
+      const visible = safeState(state, user.role), source = admin && baseline ? baseline : visible;
       return send(res, 200, {
-        user:{ id:user.id, username:user.username, role:user.role }, revision, state:{ ...safeState(state, user.role), logs:logList(user) },
-        seed:admin && baseline ? baseline : safeState(state, user.role),
-        originalRows:admin ? originalRows : {},
+        user:{ id:user.id, username:user.username, role:user.role }, revision, state:{ ...visible, logs:logList(user) },
+        levels:[...new Set(source.courses.map(c => c.level))],
+        subjects:sortedUnique([...source.oas, ...source.materials].map(x => x.subject)),
         hasOriginal:admin && existsSync(originalPath)
       });
     }
@@ -149,6 +157,8 @@ const server = http.createServer(async (req, res) => {
       for (const [token, s] of sessions) if (s.userId === Number(reset[1])) sessions.delete(token);
       return send(res, 200, { ok:true });
     }
+    if (method === 'GET' && path === '/api/export-base')
+      return send(res, 200, { seed:baseline || safeState(getState().state, 'admin'), originalRows });
     if (method === 'GET' && path === '/api/original' && existsSync(originalPath))
       return send(res, 200, readFileSync(originalPath), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     return send(res, 404, { error:'Ruta no encontrada.' });

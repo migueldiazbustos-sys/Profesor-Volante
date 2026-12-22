@@ -36,9 +36,9 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);
 const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
 const dateISO=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const seed=boot.seed;
-const levels=[...new Set(seed.courses.map(c=>c.level))];
-const subjects=[...new Set([...seed.oas,...seed.materials].map(x=>x.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+let seed=null,originals=null;
+const levels=boot.levels;
+const subjects=boot.subjects;
 let state=boot.state, revision=boot.revision, selected=new Set(),page=0,libPage=0,adminPage=0,adminTab='Cursos',view='teacher';
 let saveQueue=Promise.resolve(), saveFailed=false;
 const pageSize=20;
@@ -240,7 +240,7 @@ const xmlNS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const relNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const pkgNS='http://schemas.openxmlformats.org/package/2006/relationships';
 const ctNS='http://schemas.openxmlformats.org/package/2006/content-types';
-const originals=boot.originalRows;
+
 const parseXML=s=>{const d=new DOMParser().parseFromString(s,'application/xml');if(d.querySelector('parsererror'))throw Error('XML inválido en el libro.');return d};
 const elements=(d,n)=>[...d.getElementsByTagNameNS('*',n)];
 const serialize=d=>new XMLSerializer().serializeToString(d);
@@ -331,6 +331,7 @@ async function exportWorkbook(){
  try{
   await saveQueue;if(saveFailed)throw Error('Hay cambios sin guardar.');
   if(!boot.hasOriginal){exportDemoWorkbook();return}
+  if(!seed){const r=await fetch('/api/export-base');if(!r.ok)throw Error('No se pudo preparar el libro.');const b=await r.json();seed=b.seed;originals=b.originalRows}
   const files=await unzipAll(await originalBytes());
   const wb=parseXML(dec.decode(files.get('xl/workbook.xml'))),rels=parseXML(dec.decode(files.get('xl/_rels/workbook.xml.rels'))),types=parseXML(dec.decode(files.get('[Content_Types].xml')));
   const sheets=elements(wb,'sheet'),relationships=elements(rels,'Relationship'),sheetRoot=elements(wb,'sheets')[0];
