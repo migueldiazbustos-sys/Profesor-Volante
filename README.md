@@ -1,4 +1,4 @@
-# Profesor Volante · v0.4
+# Profesor Volante · v0.5
 
 Prototipo web para apoyar a profesores reemplazantes. La docente elige curso, asignatura, unidad y OA, consulta materiales y orientaciones de apoyo de sus estudiantes, y registra su clase en una bitácora personal. La administración gestiona cursos, catálogo, estudiantes, biblioteca, OA y cuentas docentes, y descarga un Excel con todo.
 
@@ -9,12 +9,29 @@ Servidor en Node.js con SQLite (`node:sqlite`), sin paquetes externos.
 Requiere Node.js 24 (también funciona en Node 22.13 o superior, con un aviso de función experimental).
 
 ```bash
-npm run setup   # crea el usuario administrador
+npm run setup   # crea el primer administrador
 npm start       # abre http://127.0.0.1:3000
 npm test        # pruebas de acceso y permisos
 ```
 
-En Administración, abre **Docentes** para crear las cuentas de los profesores. Los datos quedan en `data/profesor.sqlite`. Las sesiones se cierran al reiniciar el servidor.
+### Primer administrador
+
+`npm run setup` pregunta un usuario y una contraseña (mínimo 6 caracteres, no se muestra al escribirla). La contraseña se guarda cifrada con scrypt en `data/profesor.sqlite`, nunca en texto plano ni en el repositorio. Sin terminal interactiva, puedes definirla solo para ese comando:
+
+```bash
+ADMIN_USERNAME=tu_usuario ADMIN_PASSWORD='tu contraseña' npm run setup
+```
+
+En PowerShell: `$env:ADMIN_USERNAME='tu_usuario'; $env:ADMIN_PASSWORD='tu contraseña'; npm run setup`. No guardes esas variables en archivos del proyecto.
+
+### Usuarios y perfiles
+
+Nadie ve la app sin iniciar sesión. Hay dos perfiles:
+
+- **Administrador:** ve todo (Mesa de trabajo, Biblioteca, Bitácoras de todos y Administración).
+- **Docente:** ve todo menos Administración, y solo su propia bitácora.
+
+En Administración → **Usuarios**, el administrador crea cuentas de cualquiera de los dos perfiles y cambia contraseñas. El servidor rechaza las rutas de administración a los docentes, no solo oculta el botón. Las sesiones duran 12 horas y se cierran al reiniciar el servidor.
 
 ## Datos
 

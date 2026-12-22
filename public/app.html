@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Profesor Volante · 0.3</title>
+<title>Profesor Volante</title>
 <style>
 :root{--bg:#f5f0e5;--paper:#fffdf6;--ink:#19382c;--green:#20563e;--deep:#153d2e;--sage:#e0e5d0;--line:#d3d5c3;--muted:#536659;--gold:#9b7539;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ad823d;outline-offset:2px}.bar{background:var(--deep);color:#fffdf4;display:flex;align-items:center;gap:18px;padding:12px 4%;flex-wrap:wrap}.brand{font:700 24px var(--serif);display:flex;align-items:center;gap:9px;white-space:nowrap}.brand svg{width:30px;height:30px}.bar nav{display:flex;gap:4px;flex-wrap:wrap}.bar button{border:0;background:transparent;color:inherit;padding:8px 12px;border-radius:6px}.bar button.active,.bar button:hover{background:#38634b}.bar select{margin-left:auto;width:auto;background:#28543f;color:white;border-color:#65816c;min-height:36px}.shell{max-width:1550px;margin:auto;padding:28px 4% 50px}.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--green)}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.035em;line-height:1.12}h1{font-size:clamp(36px,4.7vw,62px);margin:5px 0 8px}h2{font-size:28px}h3{font-size:16px;line-height:1.35}.muted,.small{color:var(--muted)}.small{font-size:12px}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}.pill,.tag{border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:12px;color:var(--muted);background:var(--paper)}.tag{border:0;border-radius:5px;background:#e8ebdc;color:#38533f;padding:3px 8px}.selectors{display:grid;grid-template-columns:1.1fr 1.3fr 1.5fr 1fr;gap:12px;background:var(--sage);border:1px solid #c6ceb5;border-radius:12px;padding:17px;margin-bottom:20px}label{display:block;font-size:12px;font-weight:700;color:#425b49;margin-bottom:5px}input,select,textarea{width:100%;min-height:41px;border:1px solid #bcc6af;border-radius:7px;padding:9px 11px;background:var(--paper);color:var(--ink)}textarea{resize:vertical}.workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,.85fr);gap:19px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}.head,.side{padding:19px 20px}.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.filters input{flex:1;min-width:120px}.filters select{width:auto;max-width:180px}.chips,.tags,.buttons{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.chips,.tags{margin-top:10px}.btn,.chip,.primary{border:1px solid #b7c4a9;background:transparent;padding:8px 12px;border-radius:7px;font-weight:600;font-size:13px;white-space:nowrap}.chip{border-radius:20px;padding:5px 11px}.primary,.chip.active{background:var(--green);border-color:var(--green);color:white}.primary:hover,.chip.active:hover{background:#173d2c}.btn:hover,.chip:hover{background:var(--sage)}.resource{display:grid;grid-template-columns:37px minmax(0,1fr) auto;gap:12px;border-top:1px solid var(--line);padding:16px 20px;align-items:start}.num{font:600 15px var(--serif);background:var(--sage);border-radius:6px;padding:8px 2px;text-align:center}.resource p{font-size:13px;margin-top:4px;color:var(--muted)}.resource .buttons{flex-direction:column;align-items:stretch}.selected{background:var(--sage);border-color:var(--green)}.block{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:7px}.kv span{color:var(--muted)}.support{padding:10px 0;border-bottom:1px solid var(--line)}.support p{font-size:13px;color:var(--muted)}.wide{width:100%;margin-top:14px}.empty{padding:22px;color:var(--muted);border-top:1px solid var(--line)}.hidden{display:none!important}.adminnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.row{padding:14px 20px;border-top:1px solid var(--line)}.row p{font-size:13px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{padding:16px;border:1px solid var(--line);background:var(--paper);border-radius:10px}.stat b{display:block;font:600 30px var(--serif)}dialog{width:min(650px,94vw);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--paper);color:var(--ink);box-shadow:0 15px 60px #17291c44}dialog::backdrop{background:#10261c66}dialog h2{margin:6px 0 12px}form{display:grid;gap:12px}.close{float:right}.pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.check{display:flex;align-items:start;gap:9px;font-size:14px;font-weight:500}.check input{width:17px;min-height:17px;margin:3px 0}.scroll{max-height:330px;overflow:auto}.toast{position:fixed;right:18px;bottom:18px;background:var(--deep);color:white;padding:12px 16px;border-radius:8px;z-index:10}.foot{margin-top:20px;font-size:12px;color:var(--muted)}a{color:var(--green)}.pager{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.warn{background:#f1e7ca;border:1px solid #d8cba5;border-radius:8px;padding:11px 13px;color:#514523;font-size:13px;margin-bottom:14px}.adminlist{max-height:65vh;overflow:auto}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.selectors,.stats{grid-template-columns:1fr 1fr}.bar select{margin-left:0}.shell{padding:20px 4%}}@media(max-width:480px){.selectors{grid-template-columns:1fr}.resource{grid-template-columns:30px 1fr;padding:13px}.resource .buttons{grid-column:2;flex-direction:row}.bar{gap:8px}.bar button{padding:7px 9px}.head,.side,.row{padding:14px}.filters select{max-width:100%}}
@@ -60,7 +60,7 @@ function persist(){
  });
 }
 function opts(el,arr,first){el.innerHTML=(first!==undefined?'<option value="">'+esc(first)+'</option>':'')+arr.map(x=>typeof x==='string'?'<option value="'+esc(x)+'">'+esc(x)+'</option>':'<option value="'+esc(x.value)+'">'+esc(x.label)+'</option>').join('')}
-function showView(v){if(boot.user.role==='admin'&&v!=='admin'||boot.user.role==='teacher'&&v==='admin')return;view=v;['teacher','library','logs','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==v));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===v));if(v==='library')renderLibrary();if(v==='logs')renderLogs();if(v==='admin')renderAdmin()}
+function showView(v){if(boot.user.role!=='admin'&&v==='admin')return;view=v;['teacher','library','logs','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==v));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===v));if(v==='library')renderLibrary();if(v==='logs')renderLogs();if(v==='admin')renderAdmin()}
 function currentCourse(){return state.courses.find(c=>c.id===$('course').value)}
 function activeCourses(){return state.courses.filter(c=>c.year===state.year&&(!c.school||c.school===state.school))}
 function loadCourses(){const old=$('course').value;opts($('course'),activeCourses().map(c=>({value:c.id,label:c.name})),activeCourses().length?undefined:'Sin cursos');if(activeCourses().some(c=>c.id===old))$('course').value=old;loadSubjects();$('schoolLabel').textContent=state.school+' · '+state.year}
@@ -106,30 +106,30 @@ $('logForm').onsubmit=async e=>{
 }
 }
 
-function renderLogs(){$('logRows').innerHTML=state.logs.length?state.logs.map(l=>'<div class="row"><div class="eyebrow">'+esc(l.date)+'</div><h3>'+esc(l.course)+' · '+esc(l.subject)+' · '+esc(l.oa)+'</h3><p>'+esc(l.materials||'Sin material del banco')+'</p><p>'+esc(l.adjust)+'</p><p>'+esc(l.notes)+'</p></div>').join(''):'<div class="empty">Todavía no hay registros.</div>'}
+function renderLogs(){$('logRows').innerHTML=state.logs.length?state.logs.map(l=>'<div class="row"><div class="eyebrow">'+esc(l.date)+(boot.user.role==='admin'&&l.username?' · '+esc(l.username):'')+'</div><h3>'+esc(l.course)+' · '+esc(l.subject)+' · '+esc(l.oa)+'</h3><p>'+esc(l.materials||'Sin material del banco')+'</p><p>'+esc(l.adjust)+'</p><p>'+esc(l.notes)+'</p></div>').join(''):'<div class="empty">Todavía no hay registros.</div>'}
 $('export').onclick=()=>{if(!state.logs.length){toast('No hay registros.');return}const keys=['date','course','subject','oa','materials','adjust','notes'];const quote=x=>'"'+String(x??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const blob=new Blob(['\ufeff'+[keys.join(','),...state.logs.map(l=>keys.map(k=>quote(l[k])).join(','))].join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bitacora.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 async function renderUsers(){
- $('adminHead').innerHTML='<div class="line"><h2>Docentes</h2><button class="primary" id="newUser">+ Crear docente</button></div><p class="small">Cada docente ingresa con su usuario y contraseña.</p>';
+ $('adminHead').innerHTML='<div class="line"><h2>Usuarios</h2><button class="primary" id="newUser">+ Crear usuario</button></div><p class="small">Cada persona ingresa con su usuario y contraseña. Administración ve todo; Docente ve todo menos Administración.</p>';
  $('adminRows').innerHTML='<div class="empty">Cargando cuentas…</div>';$('adminPages').classList.add('hidden');
  $('newUser').onclick=()=>userForm();
  try{
-  const users=await api('/api/users');if(adminTab!=='Docentes')return;
-  $('adminRows').innerHTML=users.length?users.map(u=>'<div class="row"><div class="line"><strong>'+esc(u.username)+'</strong><button class="btn" data-reset="'+u.id+'">Cambiar contraseña</button></div><p>Perfil docente</p></div>').join(''):'<div class="empty">Aún no hay docentes. Crea la primera cuenta.</div>';
+  const users=await api('/api/users');if(adminTab!=='Usuarios')return;
+  $('adminRows').innerHTML=users.length?users.map(u=>'<div class="row"><div class="line"><strong>'+esc(u.username)+'</strong><button class="btn" data-reset="'+u.id+'">Cambiar contraseña</button></div><p>'+(u.role==='admin'?'Administrador':'Docente')+(u.id===boot.user.id?' · tu cuenta':'')+'</p></div>').join(''):'<div class="empty">Aún no hay usuarios. Crea la primera cuenta.</div>';
  }catch(e){$('adminRows').textContent=e.message}
 }
 function userForm(id){
- openModal('<div class="eyebrow">Cuentas</div><h2>'+(id?'Cambiar contraseña':'Crear docente')+'</h2><form id="userForm">'+
- (id?'':'<div><label for="newUsername">Usuario</label><input id="newUsername" required minlength="3" maxlength="64" pattern="[a-zA-Z0-9_.-]+" autocomplete="off"></div>')+
+ openModal('<div class="eyebrow">Cuentas</div><h2>'+(id?'Cambiar contraseña':'Crear usuario')+'</h2><form id="userForm">'+
+ (id?'':'<div><label for="newUsername">Usuario</label><input id="newUsername" required minlength="3" maxlength="64" pattern="[a-zA-Z0-9_.-]+" autocomplete="off"></div><div><label for="newRole">Perfil</label><select id="newRole"><option value="teacher">Docente</option><option value="admin">Administrador</option></select></div>')+
  '<div><label for="newPassword">Contraseña</label><input id="newPassword" type="password" required minlength="6" maxlength="128" autocomplete="new-password"></div><p class="small">Mínimo 6 caracteres.</p><button class="primary">Guardar cuenta</button></form>');
  $('userForm').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
-  try{await api(id?'/api/users/'+id+'/password':'/api/users','POST',id?{password:$('newPassword').value}:{username:$('newUsername').value,password:$('newPassword').value});
-   $('modal').close();toast(id?'Contraseña actualizada.':'Docente creado.');renderUsers()
+  try{await api(id?'/api/users/'+id+'/password':'/api/users','POST',id?{password:$('newPassword').value}:{username:$('newUsername').value,password:$('newPassword').value,role:$('newRole').value});
+   $('modal').close();toast(id?'Contraseña actualizada.':'Usuario creado.');renderUsers()
   }catch(err){toast(err.message)}finally{b.disabled=false}
  }
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-reset]');if(b)userForm(b.dataset.reset)});
 
-const tabs=['Cursos','Asignaturas','Estudiantes NEE','Biblioteca','Currículum','Docentes','Configuración'];
+const tabs=['Cursos','Asignaturas','Estudiantes NEE','Biblioteca','Currículum','Usuarios','Configuración'];
 const collections={'Cursos':'courses','Estudiantes NEE':'students','Biblioteca':'materials','Currículum':'oas'};
 const fields={
  courses:[['id','ID del curso'],['name','Nombre'],['level','Nivel'],['parallel','Paralelo'],['school','Colegio'],['year','Año'],['room','Sala / pabellón'],['total','Cantidad de estudiantes'],['location','Cómo llegar'],['climate','Orientaciones generales'],['materials','Materiales habituales']],
@@ -144,7 +144,7 @@ function renderAdmin(){
 }
 let adminQuery='';
 function renderAdminTab(){
- if(adminTab==='Docentes'){renderUsers();return}
+ if(adminTab==='Usuarios'){renderUsers();return}
  const key=collections[adminTab];
  if(key){
  $('adminHead').innerHTML='<div class="line"><h2>'+esc(adminTab)+'</h2><div class="buttons"><button class="btn" id="importBtn">Importar Excel</button><button class="primary" id="addBtn">+ Agregar</button></div></div><div class="filters"><input id="adminSearch" type="search" placeholder="Buscar en '+esc(adminTab.toLowerCase())+'…" value="'+esc(adminQuery)+'"></div>';
@@ -228,9 +228,10 @@ $('course').onchange=loadSubjects;$('subject').onchange=loadUnits;$('unit').onch
 $('search').oninput=()=>{page=0;renderResources()};$('type').onchange=$('availability').onchange=()=>{page=0;renderResources()};
 $('libSearch').oninput=()=>{libPage=0;renderLibrary()};$('prepare').onclick=prepare;
 $('account').textContent=boot.user.username+' · '+(boot.user.role==='admin'?'Administrador':'Docente');
+if(boot.user.role==='admin'){document.querySelector('[data-page=logs]').textContent='Bitácoras';document.querySelector('#logs h1').textContent='Bitácoras';}
 $('logout').onclick=async()=>{try{await api('/api/logout','POST',{});location.replace('/')}catch(e){toast(e.message)}};
 document.querySelectorAll('[data-page]').forEach(b=>{
- const allowed=boot.user.role==='admin'?b.dataset.page==='admin':b.dataset.page!=='admin';
+ const allowed=boot.user.role==='admin'||b.dataset.page!=='admin';
  b.classList.toggle('hidden',!allowed);
 });
 loadCourses();const c=activeCourses().find(c=>c.level==='2M'&&c.parallel==='C')||activeCourses()[0];if(c){$('course').value=c.id;loadSubjects();const sub=(state.catalog[c.level]||[]).find(s=>norm(s)==='matematicas');if(sub){$('subject').value=sub;loadUnits();if([...$('unit').options].some(o=>o.value==='Geometría')){$('unit').value='Geometría';loadOA();const o=[...$('oa').options].find(x=>x.textContent==='OA 08');if(o){$('oa').value=o.value;renderTeacher()}}}}renderLogs();showView(boot.user.role==='admin'?'admin':'teacher');

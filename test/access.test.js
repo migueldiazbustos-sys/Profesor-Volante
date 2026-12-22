@@ -35,11 +35,18 @@ test('cuentas, permisos, persistencia y bitácoras separadas', async () => {
     assert.equal(boot.data.hasOriginal,false);assert.equal(boot.data.seed,undefined);assert.deepEqual(boot.data.levels,['2M']);assert.deepEqual(boot.data.subjects,['Matematicas']);
     assert.equal((await call('/api/export-base','GET',undefined,t)).status,403);assert.equal(boot.data.state.students[0].type,undefined);
     assert.equal((await call('/api/users','GET',undefined,t)).status,403);
+    assert.equal((await call('/api/users','POST',{username:'colado',password:'clave999',role:'admin'},t)).status,403);
+    assert.equal((await call('/api/original','GET',undefined,t)).status,403);
     assert.equal((await call('/api/state','PUT',{revision:1,state:boot.data.state},t)).status,403);
     assert.equal((await call('/api/logs','POST',{date:'2027-03-04',course:'2° medio C',oa:'MA2M OA 08',notes:'Prueba'},t)).status,201);
     assert.equal((await call('/api/bootstrap','GET',undefined,t)).data.state.logs.length,1);
     assert.equal((await call('/api/bootstrap','GET',undefined,t2)).data.state.logs.length,0);
     const ab=(await call('/api/bootstrap','GET',undefined,a)).data;
+    assert.equal((await call('/api/users','POST',{username:'jefe_utp',password:'clave789',role:'otro'},a)).status,400);
+    const admin2=await call('/api/users','POST',{username:'admin_dos',password:'clave789',role:'admin'},a);assert.equal(admin2.status,201);assert.equal(admin2.data.role,'admin');
+    const a2=(await call('/api/login','POST',{username:'admin_dos',password:'clave789'})).cookie;assert.equal((await call('/api/bootstrap','GET',undefined,a2)).data.user.role,'admin');
+    assert.equal((await call('/api/users','GET',undefined,a)).data.length,4);
+    assert.equal((await call('/api/logs','POST',{date:'2027-03-05',course:'2° medio C',oa:'MA2M OA 08'},a)).status,201);
     const eb=await call('/api/export-base','GET',undefined,a);assert.equal(eb.status,200);assert.equal(eb.data.seed.courses.length,1);assert.deepEqual(eb.data.originalRows,{});
     const gz=await fetch(base+'/api/bootstrap',{headers:{Cookie:a,'Accept-Encoding':'gzip'}});assert.equal(gz.headers.get('content-encoding'),'gzip');assert.equal((await gz.json()).user.role,'admin');
     assert.equal(ab.state.logs[0].username,'profe_test');

@@ -9,7 +9,7 @@ No calcular cobertura real ni sugerir OA según calendario. La plataforma no tie
 ## Decisiones vigentes
 
 - Estilo visual 04, Editorial sereno, con verdes bosque, marfil y tipografía serif en títulos.
-- Perfiles separados de administrador y docente. El administrador crea usuarios docentes y cambia sus contraseñas.
+- Perfiles separados de administrador y docente. El administrador ve todas las secciones; el docente todas menos Administración. Desde Administración → Usuarios se crean cuentas de ambos perfiles y se cambian contraseñas (v0.5).
 - Los OA y BAD provienen del Excel ministerial compartido. El colegio puede adaptar su catálogo.
 - Un Excel completo descargable reúne las actualizaciones de administración y las bitácoras.
 - El proyecto actual es un prototipo para un colegio piloto.

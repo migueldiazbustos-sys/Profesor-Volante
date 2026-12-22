@@ -118,7 +118,7 @@ const server = http.createServer(async (req, res) => {
         hasOriginal:admin && existsSync(originalPath)
       });
     }
-    if (method === 'POST' && path === '/api/logs' && user.role === 'teacher') {
+    if (method === 'POST' && path === '/api/logs') {
       const b = await body(req);
       if (!b || !/^\d{4}-\d{2}-\d{2}$/.test(b.date || '') || typeof b.course !== 'string' || typeof b.oa !== 'string')
         return send(res, 400, { error:'Registro inválido.' });
@@ -139,21 +139,23 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { revision:current + 1 });
     }
     if (method === 'GET' && path === '/api/users')
-      return send(res, 200, db.prepare("SELECT id,username,role FROM users WHERE role='teacher' ORDER BY username").all());
+      return send(res, 200, db.prepare("SELECT id,username,role FROM users ORDER BY role, username").all());
     if (method === 'POST' && path === '/api/users') {
       const b = await body(req), error = validateCredentials(b.username, b.password);
       if (error) return send(res, 400, { error });
+      const role = b.role === undefined ? 'teacher' : b.role;
+      if (!['admin','teacher'].includes(role)) return send(res, 400, { error:'Perfil inválido.' });
       try {
-        const r = db.prepare("INSERT INTO users(username,password_hash,role) VALUES (?,?,'teacher')").run(b.username, hashPassword(b.password));
-        return send(res, 201, { id:Number(r.lastInsertRowid), username:b.username, role:'teacher' });
+        const r = db.prepare('INSERT INTO users(username,password_hash,role) VALUES (?,?,?)').run(b.username, hashPassword(b.password), role);
+        return send(res, 201, { id:Number(r.lastInsertRowid), username:b.username, role });
       } catch { return send(res, 409, { error:'Ese usuario ya existe.' }); }
     }
     const reset = path.match(/^\/api\/users\/(\d+)\/password$/);
     if (method === 'POST' && reset) {
       const b = await body(req), error = validateCredentials('docente', b.password);
       if (error) return send(res, 400, { error });
-      const r = db.prepare("UPDATE users SET password_hash=? WHERE id=? AND role='teacher'").run(hashPassword(b.password), Number(reset[1]));
-      if (!r.changes) return send(res, 404, { error:'Docente inexistente.' });
+      const r = db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(hashPassword(b.password), Number(reset[1]));
+      if (!r.changes) return send(res, 404, { error:'Usuario inexistente.' });
       for (const [token, s] of sessions) if (s.userId === Number(reset[1])) sessions.delete(token);
       return send(res, 200, { ok:true });
     }
